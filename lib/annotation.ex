@@ -93,7 +93,11 @@ defmodule Praxis.Annotation do
     registry = Registry.new(data_or_registry, opts)
 
     quote do
-      def __praxis__(:annotations), do: unquote(Macro.escape(registry))
+      require Praxis.Macro
+
+      Praxis.Macro.defpraxis :annotations do
+        unquote(Macro.escape(registry))
+      end
     end
   end
 

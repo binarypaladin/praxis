@@ -67,6 +67,9 @@ defmodule Praxis.Ecto.SchemaTest do
     test "adds annotation registries to embedded schemas" do
       for embedded_schema <- @embedded_schemas do
         assert %Registry{} = embedded_schema.__praxis__(:annotations)
+
+        # Ensure catchall works.
+        refute embedded_schema.__praxis__(:not_an_extension)
       end
     end
 
@@ -118,6 +121,9 @@ defmodule Praxis.Ecto.SchemaTest do
     test "adds annotation registries to schema" do
       for schema <- @schemas do
         assert %Registry{} = schema.__praxis__(:annotations)
+
+        # Ensure catchall works.
+        refute schema.__praxis__(:not_an_extension)
       end
     end
 
