@@ -6,6 +6,10 @@ A hodgepodge toolkit of patterns, extensions, and conveniences that have
 been used in some real life projects. These deserve a repo of their own. 
 (At least, the author certainly thinks so!)
 
+Modularity is not a current goal while this is in active development. I
+realize, for instance, that the `Ecto` extensions could live in their
+own package.
+
 ## The Name
 
 According to [dictionary.com](https://www.dictionary.com/browse/praxis)
