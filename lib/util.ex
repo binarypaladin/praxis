@@ -6,6 +6,39 @@ defmodule Praxis.Util do
   """
 
   @doc """
+  Filters out `nil` values or any key value pairs where the value is `nil`.
+
+  This is inspired by Ruby.
+
+  ## Examples
+
+        iex> compact(%{a: 1, b: nil, c: nil, d: 4})
+        %{a: 1, d: 4}
+
+        iex> compact(a: 1, b: nil, c: nil, d: 4)
+        [a: 1, d: 4]
+
+        iex> compact([1, 2, 3, nil, a: 1, b: nil])
+        [1, 2, 3, a: 1]
+  """
+  @spec compact(Enumerable.t()) :: Enumerable.t()
+  def compact(%{} = map) do
+    map
+    |> do_compact()
+    |> Map.new()
+  end
+
+  def compact(enumerable), do: do_compact(enumerable)
+
+  defp do_compact(enumerable) do
+    Enum.filter(enumerable, fn
+      nil -> false
+      {_, nil} -> false
+      _ -> true
+    end)
+  end
+
+  @doc """
   Converts strings to atoms via `String.to_existing_atom/1` or returns an atom
   if given. This is handy when converting keys from trusted files or serialized
   data.
