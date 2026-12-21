@@ -6,6 +6,29 @@ defmodule Praxis.Util do
   """
 
   @doc """
+  At some point, `!!term` to force something a boolean value became frowned
+  upon. Use this instead if you're working around something like `Credo`.
+
+  ## Examples
+
+      iex> bool(1)
+      true
+
+      iex> bool(false)
+      false
+
+      iex> bool(nil)
+      false
+
+      iex> bool("FALSE")
+      true
+  """
+  @spec bool(term()) :: boolean()
+  def bool(false), do: false
+  def bool(nil), do: false
+  def bool(_term), do: true
+
+  @doc """
   Filters out `nil` values or any key value pairs where the value is `nil`.
 
   This is inspired by Ruby.
