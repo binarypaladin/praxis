@@ -35,7 +35,7 @@ defmodule Praxis.Ecto.Changeset do
     as the `:message` option.
   """
   @spec cast_virtual(
-          %{atom() => atom() | {atom() | keyword()}} | keyword(atom()),
+          %{atom() => atom() | {atom(), keyword()}} | keyword(atom()),
           map(),
           [atom()] | :all,
           keyword()
